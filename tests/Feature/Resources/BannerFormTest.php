@@ -59,6 +59,18 @@ it('upscales and crops a smaller image with a different aspect ratio to the exac
         ->and([$width, $height])->toBe([1600, 900]);
 });
 
+it('converts each video to the dimensions configured for the location', function (): void {
+    config()->set('filament-banners.locations.home.files.video', ['visible' => true, 'width' => 1280, 'height' => 720]);
+    config()->set('filament-banners.locations.home.files.mobile_video', ['visible' => true, 'width' => 540, 'height' => 960]);
+
+    actingAs(User::factory()->create()->fresh(), 'admix-web');
+    Filament::setCurrentPanel('admix');
+
+    Livewire::test(CreateBanner::class)
+        ->assertSee('Max. 1280x720')
+        ->assertSee('Max. 540x960');
+});
+
 it('shows mobile_video field only when configured as visible', function (): void {
     actingAs(User::factory()->create()->fresh(), 'admix-web');
     Filament::setCurrentPanel('admix');

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Agenciafmd\Banners\Resources\Banners\Schemas;
 
 use Agenciafmd\Admix\Resources\Forms\Components\ImageUploadWithAutomaticallyResize;
-use Agenciafmd\Admix\Resources\Forms\Components\VideoUploadWithDefault;
+use Agenciafmd\Admix\Resources\Forms\Components\VideoUploadWithAutomaticallyResize;
 use Agenciafmd\Admix\Resources\Infolists\Components\DateTimeEntry;
 use Agenciafmd\Banners\Enums\Meta;
 use Agenciafmd\Banners\Services\BannerService;
@@ -72,9 +72,19 @@ final class BannerForm
                                     )
                                         ->visible(static fn (Get $get): bool => self::file($get, 'mobile')['visible'])
                                         ->required(),
-                                    VideoUploadWithDefault::make(name: 'video', directory: 'banner/video')
+                                    VideoUploadWithAutomaticallyResize::make(
+                                        name: 'video',
+                                        directory: 'banner/video',
+                                        width: static fn (Get $get): int => self::file($get, 'video')['width'],
+                                        height: static fn (Get $get): int => self::file($get, 'video')['height'],
+                                    )
                                         ->visible(static fn (Get $get): bool => self::file($get, 'video')['visible']),
-                                    VideoUploadWithDefault::make(name: 'mobile_video', directory: 'banner/mobile_video')
+                                    VideoUploadWithAutomaticallyResize::make(
+                                        name: 'mobile_video',
+                                        directory: 'banner/mobile_video',
+                                        width: static fn (Get $get): int => self::file($get, 'mobile_video')['width'],
+                                        height: static fn (Get $get): int => self::file($get, 'mobile_video')['height'],
+                                    )
                                         ->columnSpan(1)
                                         ->visible(static fn (Get $get): bool => self::file($get, 'mobile_video')['visible']),
                                     Grid::make()

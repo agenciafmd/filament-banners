@@ -27,8 +27,16 @@ final class BannerService
             'height' => 810,
         ],
         'mobile' => [
+            'width' => 720,
+            'height' => 1280,
+        ],
+        'video' => [
             'width' => 1440,
             'height' => 810,
+        ],
+        'mobile_video' => [
+            'width' => 720,
+            'height' => 1280,
         ],
     ];
 

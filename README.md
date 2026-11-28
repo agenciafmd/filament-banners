@@ -97,9 +97,13 @@ return [
                 ],
                 'video' => [
                     'visible' => false,
+                    'width' => 1440,
+                    'height' => 810,
                 ],
                 'mobile_video' => [
                     'visible' => false,
+                    'width' => 720,
+                    'height' => 1280,
                 ],
             ],
             'meta' => [
@@ -135,6 +139,7 @@ return [
 | `locations.*.files.{desktop,notebook,mobile}.media` | ver acima | Media query usada no `<source>` da imagem responsiva. |
 | `locations.*.files.video.visible` | `false` | Exibe o campo de vídeo no formulário. |
 | `locations.*.files.mobile_video.visible` | `false` | Exibe o campo de vídeo mobile no formulário. |
+| `locations.*.files.{video,mobile_video}.width` / `height` | ver acima | Dimensões do vídeo, convertido em segundo plano (sem áudio) pelo `VideoUploadWithAutomaticallyResize`. |
 | `locations.*.meta` | `[]` | Campos adicionais da localização (veja abaixo). |
 
 ### Campos adicionais (meta)

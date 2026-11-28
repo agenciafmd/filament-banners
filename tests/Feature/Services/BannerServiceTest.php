@@ -31,9 +31,20 @@ it('falls back to the default size when the file does not define one', function 
 
     expect(BannerService::make()->file('home', 'mobile'))->toBe([
         'visible' => true,
-        'width' => 1440,
-        'height' => 810,
+        'width' => 720,
+        'height' => 1280,
         'media' => '(max-width: 767px)',
+    ]);
+});
+
+it('falls back to a vertical size for the mobile video', function (): void {
+    config()->set('filament-banners.locations.home.files', [
+        'mobile_video' => ['visible' => true],
+    ]);
+
+    expect(BannerService::make()->file('home', 'mobile_video'))->toMatchArray([
+        'width' => 720,
+        'height' => 1280,
     ]);
 });
 

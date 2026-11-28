@@ -30,9 +30,13 @@ return [
                 ],
                 'video' => [
                     'visible' => false,
+                    'width' => 1440,
+                    'height' => 810,
                 ],
                 'mobile_video' => [
                     'visible' => false,
+                    'width' => 720,
+                    'height' => 1280,
                 ],
             ],
             'meta' => [
