@@ -12,12 +12,24 @@ use Filament\Forms\Components\FileUpload;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Drivers\Imagick\Driver;
+use Intervention\Image\ImageManager;
 use Livewire\Livewire;
 use Tests\TestCase;
 
 use function Pest\Laravel\actingAs;
 
 pest()->extend(TestCase::class)->use(RefreshDatabase::class);
+
+/**
+ * PNG gerado pelo Imagick, já que o `UploadedFile::fake()->image()` depende do GD.
+ */
+function pngImage(int $width, int $height): string
+{
+    return (string) new ImageManager(new Driver)
+        ->createImage($width, $height)
+        ->encodeUsingFileExtension('png');
+}
 
 it('resizes each image to the dimensions configured for the location', function (): void {
     config()->set('filament-banners.locations.home.files.desktop.width', 1600);
@@ -46,7 +58,7 @@ it('upscales and crops a smaller image with a different aspect ratio to the exac
         ->fillForm([
             'name' => 'Banner',
             'slug' => 'banner',
-            'desktop' => UploadedFile::fake()->image('banner.png', 400, 400),
+            'desktop' => UploadedFile::fake()->createWithContent('banner.png', pngImage(400, 400)),
         ])
         ->call('create')
         ->assertHasNoFormErrors();
