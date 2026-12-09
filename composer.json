@@ -25,6 +25,9 @@
         "laravel": {
             "providers": [
                 "Agenciafmd\\Banners\\Providers\\BannerServiceProvider"
+            ],
+            "filament-admix-plugins": [
+                "Agenciafmd\\Banners\\BannersPlugin"
             ]
         }
     }
