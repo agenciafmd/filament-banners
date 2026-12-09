@@ -85,7 +85,6 @@ final class BannerForm
                                         width: static fn (Get $get): int => self::file($get, 'mobile_video')['width'],
                                         height: static fn (Get $get): int => self::file($get, 'mobile_video')['height'],
                                     )
-                                        ->columnSpan(1)
                                         ->visible(static fn (Get $get): bool => self::file($get, 'mobile_video')['visible']),
                                     Grid::make()
                                         ->schema([
