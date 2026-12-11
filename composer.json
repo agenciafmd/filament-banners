@@ -28,7 +28,13 @@
             ],
             "filament-admix-plugins": [
                 "Agenciafmd\\Banners\\BannersPlugin"
+            ],
+            "axon-tools": [
+                "Agenciafmd\\Banners\\Axon\\BannerTools"
             ]
         }
+    },
+    "suggest": {
+        "agenciafmd/filament-axon": "Publica o CRUD de banners no agente do admix."
     }
 }
