@@ -120,7 +120,7 @@ it('asks which banner when the text matches more than one', function (): void {
 
     $result = callBannerTool('banners_update', ['record' => 'Natal', 'star' => true]);
 
-    expect($result->error)->toContain('More than one matches');
+    expect($result->error)->toContain('Mais de um registro corresponde');
 });
 
 it('deletes the banner found by its slug', function (): void {
@@ -145,7 +145,7 @@ it('does not delete a banner without the permission to delete it', function (): 
 
     $result = callBannerTool('banners_delete', ['record' => 'campanha-inverno'], $user);
 
-    expect($result->error)->toBe('The user does not have permission to delete this record.')
+    expect($result->error)->toBe('O usuário não tem permissão para excluir este registro.')
         ->and($banner->refresh()->trashed())->toBeFalse();
 });
 
@@ -183,6 +183,6 @@ it('does not take an attachment of another user', function (): void {
 
     $result = callBannerTool('banners_update', ['record' => 'Verão', 'desktop' => attachedImage($owner, 300, 200)->getKey()]);
 
-    expect($result->error)->toStartWith('No attachment of the user has the file id')
+    expect($result->error)->toStartWith('Nenhum anexo do usuário tem o file id')
         ->and($banner->refresh()->desktop)->toBeNull();
 });
