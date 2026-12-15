@@ -49,7 +49,7 @@ final class BannerTools extends ResourceTools
                 'description' => 'Onde o banner aparece.',
                 'enum' => BannerService::make()->locations()->keys()->all(),
             ],
-            'is_active' => ['type' => 'boolean', 'title' => __('Active'), 'description' => 'Desativado, a menos que o usuário peça.'],
+            'is_active' => ['type' => 'boolean', 'title' => __('Is active'), 'description' => 'Desativado, a menos que o usuário peça.'],
             'star' => ['type' => 'boolean', 'title' => __('Star')],
             'link' => ['type' => 'string', 'title' => __('Link'), 'format' => 'uri'],
             'target' => ['type' => 'string', 'title' => __('Target'), 'enum' => ['_self', '_blank']],

@@ -103,6 +103,28 @@ it('creates an inactive banner with a unique slug made from the name', function 
         ->location->toBe('home');
 });
 
+it('answers the creation with the translated labels of the fields', function (): void {
+    app()->setLocale('pt_BR');
+
+    $result = callBannerTool('banners_create', ['name' => 'Natal', 'location' => 'home']);
+
+    expect($result->data)
+        ->toMatchArray(['Nome' => 'Natal', 'Localização' => 'home', 'Ativo' => 'Não'])
+        ->not->toHaveKeys(['name', 'Link']);
+});
+
+it('answers the change with only the fields that changed', function (): void {
+    app()->setLocale('pt_BR');
+    BannerFactory::new()->create(['name' => 'Black Friday', 'link' => 'https://fmd.test/antigo']);
+
+    $result = callBannerTool('banners_update', ['record' => 'Black Friday', 'link' => 'https://fmd.test/novo']);
+
+    expect($result->data)->toBe([
+        'before' => ['Link' => 'https://fmd.test/antigo'],
+        'after' => ['Link' => 'https://fmd.test/novo'],
+    ]);
+});
+
 it('changes only the fields sent to the banner found by its name', function (): void {
     $banner = BannerFactory::new()->create(['name' => 'Black Friday', 'link' => 'https://fmd.test/antigo', 'target' => '_self']);
 
