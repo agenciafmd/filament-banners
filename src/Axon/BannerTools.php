@@ -87,14 +87,12 @@ final class BannerTools extends ResourceTools
     }
 
     /**
-     * Ao criar, o banner nasce desativado, a não ser que o pedido diga o contrário.
+     * O banner nasce desativado, a não ser que o pedido diga o contrário: ativo, ele já aparece no site.
      */
     #[Override]
-    protected function filling(Model $record, array $values): void
+    protected function newRecordValues(): array
     {
-        if (! $record->exists) {
-            $record->setAttribute('is_active', $values['is_active'] ?? false);
-        }
+        return ['is_active' => false];
     }
 
     /**
