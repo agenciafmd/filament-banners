@@ -31,6 +31,9 @@
             ],
             "axon-tools": [
                 "Agenciafmd\\Banners\\Axon\\BannerTools"
+            ],
+            "axon-skills": [
+                "Agenciafmd\\Banners\\Axon\\BannerCampaignSkill"
             ]
         }
     },
